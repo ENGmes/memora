@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 24px;
+    background-color: #669bbc;
+    font-family: Arial, sans-serif;
+    color: #003049;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 650px;
+    margin: 0 auto 24px auto;
+}
+
+.back-link {
+
+    background-color: #003049;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.back-link:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+.small-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.page-container {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    padding: 28px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 14px auto;
+    border-radius: 50%;
+    background-color: #003049;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.profile-card h1 {
+    margin: 0;
+    color: #003049;
+    text-align: center;
+    font-size: 1.7rem;
+}
+
+.profile-subtitle {
+    margin: 8px 0 25px 0;
+    color: #647985;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    color: #003049;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #c7d6df;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+.form-input:focus {
+    outline: 2px solid #669bbc;
+    border-color: #003049;
+}
+
+.submit-button {
+    margin-top: 5px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #003049;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.submit-button:hover {
+    background-color: #00527d;
+    transform: translateY(-1px);
+}
+
+.account-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding: 18px 22px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.account-section h2 {
+    margin: 0;
+    color: #003049;
+    font-size: 1rem;
+}
+
+.account-link {
+    color: #f02d30;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.account-link:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+.account-section form {
+    margin: 0;
+}
+
+.account-section .account-link {
+    display: inline-block;
+    padding: 5px 18px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.account-section .account-link:hover {
+    background-color: #bb2d3b;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .profile-card {
+        padding: 22px 18px;
+    }
+
+    .account-section {
+        padding: 16px 18px;
+    }
+}

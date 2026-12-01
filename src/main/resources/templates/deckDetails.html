@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deck Details - Memora</title>
+    <link rel="stylesheet" th:href="@{/css/deckDetails.css}">
+</head>
+<body>
+    <header class="page-header">
+        <a class="back-link" th:href="@{/decks}">Back to Decks</a>
+    </header>
+
+    <main class="page-container">
+        <section class="deck-header">
+            <img class="logo" th:src="@{/images/memora_logo.png}" alt="Memora Logo">
+
+            <div class="deck-heading">
+                <p class="eyebrow">YOUR DECK</p>
+                <h1 th:text="${deck.deckName}">Deck Name</h1>
+                <p class="deck-description"
+                   th:text="${deck.description}">Deck Description</p>
+            </div>
+
+            <div class="deck-actions">
+                <a class="button button-primary"
+                   th:href="@{/decks/{id}/cards/create(id=${deck.id})}">
+                    Add Card
+                </a>
+            </div>
+        </section>
+
+        <section class="deck-summary">
+            <div class="summary-item">
+                <span class="summary-number"
+                      th:text="${#lists.size(cards)}">0</span>
+                <span class="summary-label">Cards</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-number"
+                      th:text="${deck.subject}">Subject</span>
+                <span class="summary-label">Subject</span>
+            </div>
+
+            <a class="button button-practice"
+            th:href="@{/practice/choose/{deckId}(deckId=${deck.id})}">
+                Start Practice
+            </a>
+        </section>
+
+        <section class="cards-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Cards in this deck</h2>
+                    <p>Review the questions and answers in your deck.</p>
+                </div>
+            </div>
+
+            <div class="card-list">
+
+                <article class="flashcard" th:each="card, status : ${cards}">
+                    <div class="card-top">
+                        <span class="card-number"
+                              th:text="'CARD ' + ${status.count}">CARD 01</span>
+
+                        <form th:action="@{/decks/{deckId}/cards/{cardId}/delete(deckId=${deck.id}, cardId=${card.id})}"
+                              method="post">
+
+                            <button type="submit"
+                                    style="background: none; border: none; padding: 0; margin: 0; color: inherit; font: inherit; cursor: pointer;">
+                                Delete
+                            </button>
+
+                        </form>
+                    </div>
+
+                    <h3 th:text="${card.word}">Word</h3>
+
+                    <div class="answer-box">
+                        <span class="answer-label">ANSWER</span>
+                        <p th:text="${card.meaning}">Meaning</p>
+                    </div>
+                </article>
+
+                <p th:if="${#lists.isEmpty(cards)}">
+                    This deck doesn't have any cards yet.
+                </p>
+
+            </div>
+        </section>
+
+        <form th:action="@{/decks/{id}/delete(id=${deck.id})}"
+              method="post"
+              class="delete-section">
+
+            <button type="submit"
+                    style="background: none; border: none; padding: 0; margin: 0; color: inherit; font: inherit; cursor: pointer;">
+                <span class="delete-text">Delete this deck</span>
+            </button>
+
+        </form>
+
+    </main>
+</body>
+</html>

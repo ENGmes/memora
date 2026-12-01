@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Deck - Memora</title>
+    <link rel="stylesheet" th:href="@{/css/createDeck.css}">
+</head>
+<body>
+    <header class="page-header">
+        <a class="back-link" th:href="@{/decks}">Back to Decks</a>
+    </header>
+
+    <main class="page-container">
+        <section class="form-section">
+            <img class="logo" th:src="@{/images/memora_logo.png}" alt="Memora Logo">
+
+            <div class="form-header-box">
+                <h1>Create a New Deck</h1>
+                <p>Add a name and description for your new deck.</p>
+            </div>
+
+            <form class="form" th:action="@{/decks/create}" method="post">
+                <label class="form-label" for="deck-name">Deck Name:</label>
+                <input class="form-input" type="text" id="deck-name" name="deckName"
+                       placeholder="Enter deck name" required>
+
+                <label class="form-label" for="subject">Subject:</label>
+                <input class="form-input" type="text" id="subject" name="subject"
+                       placeholder="Enter subject" required>
+
+                <label class="form-label" for="description">Description:</label>
+                <textarea class="form-input description-input" id="description"
+                          name="description" placeholder="Write a short description"
+                          rows="4"></textarea>
+
+                <input class="submit-button" type="submit" value="Create Deck">
+            </form>
+        </section>
+    </main>
+</body>
+</html>

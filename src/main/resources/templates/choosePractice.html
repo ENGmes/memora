@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Practice - Memora</title>
+    <link rel="stylesheet" th:href="@{/css/choosePractice.css}">
+</head>
+<body>
+    <header class="page-header">
+        <a class="back-link"
+           th:href="@{/decks/{id}(id=${deck.id})}">
+            Back to Deck
+        </a>
+    </header>
+
+    <main class="page-container">
+        <section class="page-intro">
+            <img class="logo" th:src="@{/images/memora_logo.png}" alt="Memora Logo">
+
+            <p class="eyebrow" th:text="${deck.deckName}">
+                Deck Name
+            </p>
+
+            <h1>Choose Your Practice</h1>
+
+            <p class="intro-text">
+                Select a practice mode and start learning at your own pace.
+            </p>
+        </section>
+
+        <section class="practice-list">
+
+            <a class="practice-card"
+               th:href="@{/practice/flashcards/{deckId}(deckId=${deck.id})}">
+                <div class="practice-icon">01</div>
+                <div class="practice-info">
+                    <h2>Flashcards</h2>
+                    <p>Review questions and answers one card at a time.</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="practice-card"
+               th:href="@{/practice/multiple-choice/{deckId}(deckId=${deck.id})}">
+                <div class="practice-icon">02</div>
+                <div class="practice-info">
+                    <h2>Multiple Choice</h2>
+                    <p>Test your knowledge by choosing the correct answer.</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="practice-card"
+               th:href="@{/practice/match/{deckId}(deckId=${deck.id})}">
+                <div class="practice-icon">03</div>
+                <div class="practice-info">
+                    <h2>Matching</h2>
+                    <p>Match each question with its correct answer.</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="practice-card"
+               th:href="@{/practice/writing/{deckId}(deckId=${deck.id})}">
+                <div class="practice-icon">04</div>
+                <div class="practice-info">
+                    <h2>Writing</h2>
+                    <p>Write the answer yourself to practice active recall.</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+        </section>
+    </main>
+</body>
+</html>

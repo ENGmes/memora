@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memora - Log In</title>
+
+    <link rel="stylesheet" th:href="@{/css/signUp-logIn.css}">
+</head>
+<body>
+
+    <section class="form-section">
+
+        <img class="logo" th:src="@{/images/memora_logo.png}">
+
+        <div class="form-header-box">
+            <h3>Log In</h3>
+        </div>
+
+        <form class="form" th:action="@{/login}" method="post">
+
+            <label class="form-label" for="username">Username:</label>
+            <input class="form-input"
+                   type="text"
+                   id="username"
+                   name="username"
+                   required>
+
+            <br><br>
+
+            <label class="form-label" for="password">Password:</label>
+            <input class="form-input"
+                   type="password"
+                   id="password"
+                   name="password"
+                   required>
+
+            <br><br>
+
+            <input class="submit-button"
+                   type="submit"
+                   value="Log In">
+
+        </form>
+
+        <p class="form-header-box">
+            You don't have an account?
+            <a th:href="@{/signup}">Sign up</a>
+        </p>
+
+    </section>
+
+</body>
+</html>

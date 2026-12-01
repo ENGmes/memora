@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Cards - Memora</title>
+    <link rel="stylesheet" th:href="@{/css/match.css}">
+</head>
+<body>
+
+    <header class="page-header">
+        <a class="back-button"
+           th:href="@{/practice/choose/{deckId}(deckId=${deck.id})}">
+            ‹ Exit
+        </a>
+        <h1>MATCH CARDS</h1>
+    </header>
+
+    <main class="page-container">
+
+        <section class="game-info" th:if="${!#lists.isEmpty(cards)}">
+            <h2>English</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Matched</span>
+                    <strong id="matched-count">0/5</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Group</span>
+                    <strong id="group-count">1</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Time</span>
+                    <strong id="timer">00:00</strong>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </section>
+
+        <p class="instruction" th:if="${!#lists.isEmpty(cards)}">
+            Choose a word and its matching meaning.
+        </p>
+
+        <section class="matching-area" th:if="${!#lists.isEmpty(cards)}">
+
+            <div class="column">
+                <h2>WORDS</h2>
+                <div class="card-list" id="words-list"></div>
+            </div>
+
+            <div class="column">
+                <h2>MEANINGS</h2>
+                <div class="card-list" id="meanings-list"></div>
+            </div>
+
+        </section>
+
+        <p class="remaining" id="remaining"
+           th:if="${!#lists.isEmpty(cards)}">
+            Pairs left: 5
+        </p>
+
+        <p class="message" id="message" aria-live="polite"></p>
+
+        <p th:if="${#lists.isEmpty(cards)}">
+            This deck doesn't have any cards yet.
+        </p>
+
+        <div id="card-data" hidden>
+            <div th:each="card : ${cards}"
+                 class="card-data"
+                 th:attr="data-word=${card.word},
+                          data-meaning=${card.meaning}">
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+
+        // Destede bulunan kartları alıyoruz.
+        const cardElements = Array.from(
+            document.querySelectorAll(".card-data")
+        );
+
+        const cards = cardElements.map((element, index) => ({
+            id: index,
+            word: element.dataset.word,
+            meaning: element.dataset.meaning
+        }));
+
+        const wordsList = document.getElementById("words-list");
+        const meaningsList = document.getElementById("meanings-list");
+
+        const matchedCountElement =
+            document.getElementById("matched-count");
+
+        const groupCountElement =
+            document.getElementById("group-count");
+
+        const timerElement =
+            document.getElementById("timer");
+
+        const progressBar =
+            document.getElementById("progress-bar");
+
+        const remainingElement =
+            document.getElementById("remaining");
+
+        const messageElement =
+            document.getElementById("message");
+
+        // Her grupta en fazla 5 kart olacak.
+        const groupSize = 5;
+
+        let currentGroup = 0;
+        let selectedWord = null;
+        let selectedMeaning = null;
+        let matchedCount = 0;
+
+        let elapsedSeconds = 0;
+        let timerStarted = false;
+
+        let timerInterval = null;
+
+        // Kartları gruplara ayırıyoruz.
+        const groups = [];
+
+        for (let i = 0; i < cards.length; i += groupSize) {
+            groups.push(cards.slice(i, i + groupSize));
+        }
+
+        // Kartların sırasını karıştırıyoruz.
+        function shuffle(array) {
+
+            return array.sort(() => Math.random() - 0.5);
+
+        }
+
+        // Süreyi başlatıyoruz.
+        function startTimer() {
+
+            if (timerStarted) {
+                return;
+            }
+
+            timerStarted = true;
+
+            timerInterval = setInterval(() => {
+
+                elapsedSeconds++;
+
+                const minutes = String(
+                    Math.floor(elapsedSeconds / 60)
+                ).padStart(2, "0");
+
+                const seconds = String(
+                    elapsedSeconds % 60
+                ).padStart(2, "0");
+
+                timerElement.textContent = minutes + ":" + seconds;
+
+            }, 1000);
+        }
+
+        // Yeni grubu ekrana getiriyoruz.
+        function showGroup() {
+
+            if (currentGroup >= groups.length) {
+                finishGame();
+                return;
+            }
+
+            selectedWord = null;
+            selectedMeaning = null;
+            matchedCount = 0;
+
+            wordsList.innerHTML = "";
+            meaningsList.innerHTML = "";
+
+            const groupCards = groups[currentGroup];
+
+            // İngilizce kelimeleri karıştırıyoruz.
+            const shuffledWords = shuffle([...groupCards]);
+
+            // Türkçe anlamları bağımsız karıştırıyoruz.
+            const shuffledMeanings = shuffle([...groupCards]);
+
+            shuffledWords.forEach(card => {
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "match-card word-card";
+                button.textContent = card.word;
+
+                button.dataset.id = card.id;
+
+                button.addEventListener("click", () => {
+                    selectWord(button);
+                });
+
+                wordsList.appendChild(button);
+
+            });
+
+            shuffledMeanings.forEach(card => {
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "match-card meaning-card";
+                button.textContent = card.meaning;
+
+                button.dataset.id = card.id;
+
+                button.addEventListener("click", () => {
+                    selectMeaning(button);
+                });
+
+                meaningsList.appendChild(button);
+
+            });
+
+            groupCountElement.textContent = currentGroup + 1;
+
+            updateProgress();
+        }
+
+        // İngilizce kelime seçiyoruz.
+        function selectWord(button) {
+
+            if (button.disabled) {
+                return;
+            }
+
+            startTimer();
+
+            if (selectedWord) {
+                selectedWord.classList.remove("selected");
+            }
+
+            selectedWord = button;
+
+            button.classList.add("selected");
+
+            checkMatch();
+        }
+
+        // Türkçe anlam seçiyoruz.
+        function selectMeaning(button) {
+
+            if (button.disabled) {
+                return;
+            }
+
+            startTimer();
+
+            if (selectedMeaning) {
+                selectedMeaning.classList.remove("selected");
+            }
+
+            selectedMeaning = button;
+
+            button.classList.add("selected");
+
+            checkMatch();
+        }
+
+        // İki seçimin doğru olup olmadığını kontrol ediyoruz.
+        function checkMatch() {
+
+            if (!selectedWord || !selectedMeaning) {
+                return;
+            }
+
+            const wordId = selectedWord.dataset.id;
+            const meaningId = selectedMeaning.dataset.id;
+
+            if (wordId === meaningId) {
+
+                // Doğru eşleşme.
+                selectedWord.classList.remove("selected");
+                selectedMeaning.classList.remove("selected");
+
+                selectedWord.classList.add("matched");
+                selectedMeaning.classList.add("matched");
+
+                selectedWord.disabled = true;
+                selectedMeaning.disabled = true;
+
+                matchedCount++;
+
+                messageElement.textContent = "Correct match!";
+
+                selectedWord = null;
+                selectedMeaning = null;
+
+                updateProgress();
+
+                // Grup tamamlandıysa sonraki gruba geçiyoruz.
+                if (matchedCount === groups[currentGroup].length) {
+
+                    currentGroup++;
+
+                    if (currentGroup < groups.length) {
+
+                        messageElement.textContent =
+                            "Group completed! Next group...";
+
+                        setTimeout(showGroup, 800);
+
+                    } else {
+
+                        setTimeout(finishGame, 800);
+
+                    }
+                }
+
+            } else {
+
+                // Yanlış eşleşme.
+                messageElement.textContent = "Wrong match! Try again.";
+
+                const wrongWord = selectedWord;
+                const wrongMeaning = selectedMeaning;
+
+                wrongWord.classList.remove("selected");
+                wrongMeaning.classList.remove("selected");
+
+                wrongWord.classList.add("wrong");
+                wrongMeaning.classList.add("wrong");
+
+                selectedWord = null;
+                selectedMeaning = null;
+
+                setTimeout(() => {
+
+                    wrongWord.classList.remove("wrong");
+                    wrongMeaning.classList.remove("wrong");
+
+                }, 700);
+
+            }
+        }
+
+        // İlerleme bilgilerini güncelliyoruz.
+        function updateProgress() {
+
+            const currentGroupSize = groups[currentGroup]
+                ? groups[currentGroup].length
+                : 0;
+
+            matchedCountElement.textContent =
+                matchedCount + "/" + currentGroupSize;
+
+            const totalMatched = groups
+                .slice(0, currentGroup)
+                .reduce((total, group) => total + group.length, 0)
+                + matchedCount;
+
+            const progress = (totalMatched / cards.length) * 100;
+
+            progressBar.style.width = progress + "%";
+
+            remainingElement.textContent =
+                "Pairs left: " + (currentGroupSize - matchedCount);
+        }
+
+        // Oyun tamamlandı.
+        function finishGame() {
+
+            clearInterval(timerInterval);
+
+            wordsList.innerHTML = "";
+            meaningsList.innerHTML = "";
+
+            messageElement.textContent =
+                "Congratulations! All cards matched!";
+
+            remainingElement.textContent = "All pairs completed";
+
+            matchedCountElement.textContent =
+                cards.length + "/" + cards.length;
+
+            progressBar.style.width = "100%";
+
+        }
+
+        // Oyunu başlatıyoruz.
+        if (cards.length > 0) {
+            showGroup();
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Card - Memora</title>
+    <link rel="stylesheet" th:href="@{/css/createCard.css}">
+</head>
+<body>
+    <header class="page-header">
+        <a class="back-link"
+           th:href="@{/decks/{id}(id=${deckId})}">Back to Deck</a>
+
+    </header>
+
+    <main class="page-container">
+        <section class="form-section">
+            <img class="logo" th:src="@{/images/memora_logo.png}" alt="Memora Logo">
+
+            <div class="form-header-box">
+                <h1>Add a New Card</h1>
+                <p>Create a word and its meaning for this deck.</p>
+            </div>
+
+            <form class="form"
+                  th:action="@{/decks/{deckId}/cards/create(deckId=${deckId})}"
+                  method="post">
+
+                <label class="form-label" for="word">Front:</label>
+                <textarea class="form-input" id="word" name="word"
+                          placeholder="Front side"
+                          rows="4" required></textarea>
+
+                <label class="form-label" for="meaning">Back:</label>
+                <textarea class="form-input" id="meaning" name="meaning"
+                          placeholder="Back side"
+                          rows="5" required></textarea>
+
+                <input class="submit-button" type="submit" value="Add Card">
+
+                <a class="cancel-link"
+                   th:href="@{/decks/{id}(id=${deckId})}">Cancel</a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

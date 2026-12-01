@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memora - Decks</title>
+    <link rel="stylesheet" th:href="@{/css/decks.css}">
+</head>
+<body>
+
+    <section class="decks-section">
+
+        <img class="logo" th:src="@{/images/memora_logo.png}" alt="Memora Logo">
+
+        <div class="decks-header">
+            <h1>Decks</h1>
+            <a class="profile-button"
+               th:href="@{/profile}"
+               th:text="${initial}">M</a>
+        </div>
+
+        <div class="deck-card" th:each="deck : ${decks}">
+            <a class="deck-link"
+               th:href="@{/decks/{id}(id=${deck.id})}">
+                <h2 th:text="${deck.deckName}">Deck Name</h2>
+                <p th:text="${deck.description}">Deck Description</p>
+            </a>
+
+            <a class="practice-button"
+            th:href="@{/practice/choose/{deckId}(deckId=${deck.id})}">
+                Practice
+            </a>
+        </div>
+
+        <p th:if="${#lists.isEmpty(decks)}">
+            You haven't created any decks yet. Create Deck ↓
+        </p>
+
+        <a class="create-button" th:href="@{/decks/create}">Create Deck</a>
+
+    </section>
+
+</body>
+</html>

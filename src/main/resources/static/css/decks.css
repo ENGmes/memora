@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px 24px 100px;
+    background: #669bbc;
+    font-family: Arial, sans-serif;
+}
+
+.decks-section {
+    width: 600px;
+    max-width: 100%;
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin: 10px auto 20px;
+}
+
+a{
+    text-decoration: none;
+}
+
+.decks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: #ffffff;
+
+}
+
+.decks-header h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.profile-button {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #003049;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    border: 3px solid #003049;
+}
+
+.deck-card {
+    padding: 20px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.deck-card h2 {
+    margin: 0 0 10px;
+    color: #003049;
+    font-size: 1.3rem;
+}
+
+.deck-card p {
+    color: #526777;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.practice-button {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 22px;
+    border-radius: 5px;
+    background: #003049;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.practice-button:hover {
+    background: #00527d;
+}
+
+.create-button:hover {
+    background: #00527d;
+}
+
+.create-button {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: block;
+    width: min(600px, calc(100% - 48px));
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: #003049;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+p{
+    color:#ffffff;
+}
+
+@media (max-width: 600px) {
+    .decks-section {
+        width: 100%;
+    }
+}

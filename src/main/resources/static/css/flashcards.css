@@ -1,0 +1,256 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 28px;
+    background-color: #669bbc;
+    color: #003049;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.back-button {
+    justify-self: start;
+    padding: 11px 18px;
+    border-radius: 24px;
+    background-color: #003049;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.deck-title {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.queue-count {
+    justify-self: end;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.page-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1000px;
+    margin: 28px auto 0 auto;
+}
+
+.flashcard-area {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.flashcard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: min(100%, 650px);
+    min-height: 440px;
+    padding: 42px 28px 34px;
+    border: 0;
+    border-radius: 34px;
+    background-color: #fff;
+    color: #003049;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.flashcard:active {
+    transform: scale(0.99);
+}
+
+.flashcard.flipped {
+    background-color: #003049;
+}
+
+.flashcard.flipped .card-content {
+    color: #ffffff;
+}
+
+.flashcard.flipped .card-label,
+.flashcard.flipped .card-hint {
+    color: #a9cde0;
+}
+
+.card-label {
+    color: #669bbc;
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+.card-content {
+    max-width: 100%;
+    color: #003049;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.card-hint {
+    color: #669bbc;
+    font-size: 1.05rem;
+}
+
+.rating-section {
+    padding: 35px 0 8px;
+    text-align: center;
+}
+
+.rating-section h2 {
+    margin: 0 0 24px;
+    color: #003049;
+    font-size: 1.35rem;
+}
+
+.rating-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.rating-button {
+    min-height: 64px;
+    border: 3px solid currentColor;
+    border-radius: 40px;
+    background-color: #003049;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.rating-button:hover {
+    transform: translateY(-2px);
+    background-color: #00415f;
+}
+
+.no-idea {
+    color: #f05a48;
+}
+
+.almost {
+    color: #ffc928;
+}
+
+.got-it {
+    color: #54bd58;
+}
+
+.feedback {
+    min-height: 22px;
+    margin: 14px 0 0;
+    color: #003049;
+    font-weight: 600;
+}
+
+
+.flashcard {
+    background-color: white;
+    color: #1b3049;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.flashcard.back-side {
+    background-color: #1b3049;
+    color: white;
+}
+
+
+.card-label {
+    color: #7b9bb9;
+}
+
+.flashcard.back-side .card-label {
+    color: white;
+}
+
+.flashcard.back-side .card-content,
+.flashcard.back-side .card-hint {
+    color: white;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 20px 16px;
+    }
+
+    .page-header {
+        grid-template-columns: auto 1fr;
+        row-gap: 18px;
+    }
+
+    .deck-title {
+        justify-self: end;
+        font-size: 1.6rem;
+    }
+
+    .queue-count {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+
+    .page-container {
+        margin-top: 22px;
+    }
+
+    .flashcard {
+        min-height: 48vh;
+        padding: 30px 20px 26px;
+        border-radius: 26px;
+    }
+
+    .card-label {
+        font-size: 1.15rem;
+    }
+
+    .card-hint {
+        font-size: 0.95rem;
+    }
+
+    .rating-section {
+        padding-top: 30px;
+    }
+
+    .rating-section h2 {
+        font-size: 1.1rem;
+    }
+
+    .rating-buttons {
+        gap: 8px;
+    }
+
+    .rating-button {
+        min-height: 58px;
+        padding: 8px 4px;
+        font-size: 0.95rem;
+    }
+}

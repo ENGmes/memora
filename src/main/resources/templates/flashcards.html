@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Memora</title>
+    <link rel="stylesheet" th:href="@{/css/flashcards.css}">
+</head>
+<body>
+
+    <header class="page-header">
+
+        <a class="back-button"
+           th:href="@{/practice/choose/{deckId}(deckId=${deck.id})}">
+            ← Back
+        </a>
+
+        <div class="deck-title" th:text="${deck.deckName}">
+            Deck Name
+        </div>
+
+        <div class="queue-count">
+            Queue: <span id="queue-count" th:text="${#lists.size(cards)}">0</span> cards
+        </div>
+
+    </header>
+
+    <main class="page-container">
+
+        <section class="flashcard-area" th:if="${!#lists.isEmpty(cards)}">
+
+            <button class="flashcard" id="flashcard"
+                    type="button" aria-label="Show answer">
+
+                <span class="card-label" id="card-label">FRONT</span>
+
+                <span class="card-content" id="card-content"></span>
+
+                <span class="card-hint" id="card-hint">
+                    Tap the card to see the answer
+                </span>
+
+            </button>
+
+        </section>
+
+        <section class="rating-section" th:if="${!#lists.isEmpty(cards)}">
+
+            <h2>How well do you know this card?</h2>
+
+            <div class="rating-buttons">
+
+                <button class="rating-button no-idea"
+                        type="button" data-rating="again">
+                    No idea
+                </button>
+
+                <button class="rating-button almost"
+                        type="button" data-rating="almost">
+                    Almost
+                </button>
+
+                <button class="rating-button got-it"
+                        type="button" data-rating="known">
+                    Got it!
+                </button>
+
+            </div>
+
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+
+        </section>
+
+        <p th:if="${#lists.isEmpty(cards)}">
+            This deck doesn't have any cards yet.
+        </p>
+
+        <div id="card-data" hidden>
+
+            <div th:each="card : ${cards}"
+                 class="card-data"
+                 th:attr="data-word=${card.word},
+                          data-meaning=${card.meaning}">
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+const cardElements = Array.from(
+    document.querySelectorAll(".card-data")
+);
+
+const flashcard = document.getElementById("flashcard");
+const cardLabel = document.getElementById("card-label");
+const cardContent = document.getElementById("card-content");
+const cardHint = document.getElementById("card-hint");
+const queueCount = document.getElementById("queue-count");
+const feedback = document.getElementById("feedback");
+
+const ratingButtons = document.querySelectorAll(".rating-button");
+
+let cardQueue = [...cardElements];
+let isFlipped = false;
+
+function showCard() {
+
+    if (cardQueue.length === 0) {
+
+        cardLabel.textContent = "COMPLETED";
+        cardContent.textContent = "Well done!";
+        cardHint.textContent = "You have reviewed all cards.";
+
+        flashcard.classList.remove("back-side");
+
+        ratingButtons.forEach(button => {
+            button.disabled = true;
+        });
+
+        queueCount.textContent = 0;
+        feedback.textContent = "Practice completed!";
+
+        return;
+    }
+
+    const currentCard = cardQueue[0];
+
+    cardContent.textContent = currentCard.dataset.word;
+    cardLabel.textContent = "FRONT";
+    cardHint.textContent = "Tap the card to see the answer";
+
+    queueCount.textContent = cardQueue.length;
+
+    isFlipped = false;
+    flashcard.classList.remove("back-side");
+}
+
+if (flashcard) {
+
+    flashcard.addEventListener("click", function () {
+
+        if (cardQueue.length === 0) {
+            return;
+        }
+
+        const currentCard = cardQueue[0];
+
+        if (!isFlipped) {
+
+            cardContent.textContent = currentCard.dataset.meaning;
+            cardLabel.textContent = "BACK";
+            cardHint.textContent = "Tap the card to see the question";
+
+            flashcard.classList.add("back-side");
+
+            isFlipped = true;
+
+        } else {
+
+            cardContent.textContent = currentCard.dataset.word;
+            cardLabel.textContent = "FRONT";
+            cardHint.textContent = "Tap the card to see the answer";
+
+            flashcard.classList.remove("back-side");
+
+            isFlipped = false;
+        }
+    });
+
+    ratingButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            if (cardQueue.length === 0) {
+                return;
+            }
+
+            const rating = this.dataset.rating;
+
+            const currentCard = cardQueue.shift();
+
+            if (rating === "known") {
+
+                feedback.textContent = "Great job!";
+
+            } else if (rating === "almost") {
+
+                feedback.textContent = "Good effort!";
+
+                currentCard.dataset.remaining = 2;
+                cardQueue.push(currentCard);
+
+            } else if (rating === "again") {
+
+                feedback.textContent = "Keep practicing!";
+
+                currentCard.dataset.remaining = 3;
+                cardQueue.push(currentCard);
+            }
+
+            showCard();
+        });
+    });
+
+    if (cardQueue.length > 0) {
+        showCard();
+    }
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 24px;
+    background-color: #669bbc;
+    font-family: Arial, sans-serif;
+    color: #003049;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto 24px auto;
+}
+
+.back-link {
+
+    background-color: #003049;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.back-link:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #003049;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #fff;
+}
+
+.page-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-intro {
+    padding: 24px;
+    margin-bottom: 22px;
+    text-align: center;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 0 auto 12px auto;
+}
+
+.eyebrow {
+    margin: 0 0 8px 0;
+    color: #669bbc;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.page-intro h1 {
+    margin: 0 0 10px 0;
+    color: #003049;
+    font-size: 1.8rem;
+}
+
+.intro-text {
+    margin: 0;
+    color: #647985;
+    line-height: 1.5;
+}
+
+.practice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.practice-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    color: #003049;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.practice-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+}
+
+.practice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    background-color: #edf4f7;
+    color: #003049;
+    font-weight: bold;
+}
+
+.practice-info {
+    flex: 1;
+}
+
+.practice-info h2 {
+    margin: 0 0 6px 0;
+    color: #003049;
+    font-size: 1.1rem;
+}
+
+.practice-info p {
+    margin: 0;
+    color: #647985;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.arrow {
+    color: #669bbc;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .page-intro {
+        padding: 20px;
+    }
+
+    .page-intro h1 {
+        font-size: 1.5rem;
+    }
+
+    .practice-card {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .practice-icon {
+        width: 44px;
+        height: 44px;
+    }
+}
