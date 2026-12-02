@@ -1,4 +1,4 @@
-name: CI - Memora Maven Derleme
+name: CI/CD - Memora Build ve EC2 Deploy
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     services:
@@ -41,3 +41,32 @@ jobs:
           SPRING_DATASOURCE_USERNAME: root
           SPRING_DATASOURCE_PASSWORD: test1234
         run: mvn -B clean verify
+
+      - name: JAR Dosyasını Hazırla
+        if: github.event_name == 'push'
+        run: |
+          mkdir deploy
+          cp target/memora-*.jar deploy/memora.jar
+
+      - name: JAR Dosyasını EC2'ye Gönder
+        if: github.event_name == 'push'
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "deploy/memora.jar"
+          target: "/home/ec2-user/app"
+          strip_components: 1
+
+      - name: Sunucuda Uygulamayı Yeniden Başlat
+        if: github.event_name == 'push'
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            sudo systemctl restart memora
+            sleep 20
+            sudo systemctl status memora --no-pager | head -n 12
